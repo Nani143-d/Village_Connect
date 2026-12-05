@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Village Connect{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================
+   VILLAGE CONNECT LOGIN ANIMATION
+===================================== */
+
+.auth-page {
+    max-width: 480px;
+    margin: 55px auto 75px;
+    padding: 15px;
+    position: relative;
+    isolation: isolate;
+    animation: authEnter .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes authEnter {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Floating background effects */
+
+.auth-page::before,
+.auth-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: .28;
+    pointer-events: none;
+    animation: floatingGlow 7s ease-in-out infinite alternate;
+}
+
+.auth-page::before {
+    background: #43c76e;
+    top: 10%;
+    left: -80px;
+}
+
+.auth-page::after {
+    background: #b8ff75;
+    bottom: 8%;
+    right: -80px;
+    animation-delay: 2s;
+}
+
+@keyframes floatingGlow {
+    0% {
+        transform: translate(0,0) scale(.8);
+        opacity: .16;
+    }
+    50% {
+        transform: translate(35px,-30px) scale(1.2);
+        opacity: .35;
+    }
+    100% {
+        transform: translate(-15px,25px) scale(.95);
+        opacity: .22;
+    }
+}
+
+/* Heading */
+
+.auth-heading {
+    margin-bottom: 24px;
+    animation: headingEnter .9s ease .15s both;
+}
+
+@keyframes headingEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.auth-heading h1 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(28px,5vw,36px);
+    font-weight: 900;
+    color: #173e27;
+    margin: 10px 0;
+    animation: titleReveal 1s ease both;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        letter-spacing: 4px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: normal;
+    }
+}
+
+.auth-heading .eyebrow {
+    display: inline-block;
+    animation: headingEnter .8s ease both;
+}
+
+/* Login form card */
+
+.auth-page .form-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid #e0eee3;
+    border-radius: 20px;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 15px 45px rgba(15,80,35,.09);
+    animation: cardReveal .9s cubic-bezier(.16,1,.3,1) .2s both,
+               cardGlow 4s ease-in-out 1.5s infinite alternate;
+    transition: transform .35s ease;
+}
+
+.auth-page .form-card:hover {
+    transform: translateY(-4px);
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cardGlow {
+    from {
+        box-shadow: 0 12px 35px rgba(8,117,45,.08);
+    }
+    to {
+        box-shadow: 0 18px 48px rgba(8,117,45,.19);
+    }
+}
+
+/* CONTINUOUS GREEN LIGHT LINE */
+
+.auth-page .form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -45%;
+    width: 40%;
+    height: 4px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #08752d,
+        #69ff9b,
+        #d5ff8c,
+        #08752d,
+        transparent
+    );
+    box-shadow: 0 0 12px #36c96b,
+                0 0 25px rgba(54,201,107,.5);
+    animation: continuousGreenLine 2.5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes continuousGreenLine {
+    0% {
+        left: -45%;
+    }
+    100% {
+        left: 110%;
+    }
+}
+
+/* Form fields */
+
+.auth-page .form-card p {
+    margin-bottom: 19px;
+    animation: fieldReveal .7s ease both;
+}
+
+.auth-page .form-card p:nth-child(2) {
+    animation-delay: .3s;
+}
+
+.auth-page .form-card p:nth-child(3) {
+    animation-delay: .45s;
+}
+
+@keyframes fieldReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.auth-page .form-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: #244b31;
+    font-weight: 700;
+}
+
+.auth-page .form-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #d9e5dc;
+    border-radius: 10px;
+    background: #fbfefb;
+    outline: none;
+    transition: all .3s ease;
+}
+
+.auth-page .form-card input:hover {
+    border-color: #75b98a;
+    transform: translateY(-2px);
+}
+
+.auth-page .form-card input:focus {
+    border-color: #08752d;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(8,117,45,.12),
+                0 6px 18px rgba(8,117,45,.09);
+    transform: translateY(-3px) scale(1.01);
+}
+
+/* Login button */
+
+.auth-page .form-card button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.auth-page .form-card button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -50%;
+    left: -80%;
+    width: 45%;
+    height: 200%;
+    background: rgba(255,255,255,.4);
+    transform: rotate(25deg);
+    transition: left .7s ease;
+}
+
+.auth-page .form-card button:hover::before {
+    left: 140%;
+}
+
+.auth-page .form-card button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 28px rgba(8,117,45,.3);
+}
+
+.auth-page .form-card button:active {
+    transform: scale(.95);
+}
+
+/* Register link */
+
+.auth-footer {
+    margin-top: 23px;
+    text-align: center;
+    color: #647568;
+    animation: fieldReveal .8s ease .65s both;
+}
+
+.auth-footer a {
+    display: inline-block;
+    color: #08752d;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all .3s ease;
+}
+
+.auth-footer a:hover {
+    transform: translateY(-3px) scale(1.08);
+    text-shadow: 0 4px 12px rgba(8,117,45,.2);
+}
+
+/* Mobile */
+
+@media(max-width:500px) {
+    .auth-page {
+        margin: 30px auto 50px;
+        padding: 10px;
+    }
+
+    .auth-page .form-card {
+        padding: 22px 17px;
+    }
+
+    .auth-page::before,
+    .auth-page::after {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion: reduce) {
+    .auth-page *,
+    .auth-page::before,
+    .auth-page::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+
+<div class="form-wrap auth-page">
+
+    <div class="auth-heading">
+
+        <span class="eyebrow">WELCOME BACK</span>
+
+        <h1>Login</h1>
+
+        <p>
+            Welcome back to Village Connect.
+            Login to manage your village services.
+        </p>
+
+    </div>
+
+    <form method="post" class="form-card">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn primary" type="submit">
+            Login →
+        </button>
+
+    </form>
+
+    <p class="auth-footer">
+        New here?
+        <a href="{% url 'register' %}">
+            Create an account
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="confirmation"><div class="check">✓</div><span class="eyebrow">BOOKING TRACKING</span><h1>Your service request</h1><p>Use this order ID to track your booking status.</p><div class="order-id">{{ booking.order_id }}</div>
+<div class="detail-grid">
+  <div><small>Service</small><b>{{ booking.get_service_type_display }}</b></div><div><small>Work</small><b>{{ booking.get_work_type_display }}</b></div>
+  <div><small>Village</small><b>{{ booking.village }}</b></div><div><small>Date</small><b>{{ booking.booking_date }}</b></div>
+  <div><small>Time</small><b>{{ booking.start_time }} – {{ booking.end_time }}</b></div><div><small>Quantity</small><b>{{ booking.quantity }}</b></div>
+  <div><small>Provider</small><b>{% if booking.provider %}{{ booking.provider.user.username }}{% else %}Waiting for assignment{% endif %}</b></div>
+  <div><small>Current status</small><b><span class="status {{ booking.status }}">{{ booking.get_status_display }}</span></b></div>
+</div>
+<h2 class="subhead">Booking progress</h2>
+<div class="timeline">
+{% for log in status_logs %}<div class="timeline-item"><span class="timeline-dot"></span><div><b>{{ log.status|title }}</b><p>{{ log.note }} · {{ log.created_at|date:"d M Y, h:i A" }}</p></div></div>{% empty %}<p>Booking received. Status updates will appear here.</p>{% endfor %}
+</div>
+<div id="detailMap"></div>
+{% if booking.customer == request.user and booking.status == 'pending' %}<form method="post" action="{% url 'cancel_booking' booking.order_id %}" class="cancel-form">{% csrf_token %}<button class="btn danger" onclick="return confirm('Cancel this booking?')">Cancel booking</button></form>{% endif %}
+<a class="btn primary" href="{% url 'dashboard' %}">Go to My Bookings</a></div>
+{% endblock %}
+{% block scripts %}<script>let m=L.map("detailMap").setView([{{ booking.latitude }},{{ booking.longitude }}],14);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(m);L.marker([{{ booking.latitude }},{{ booking.longitude }}]).addTo(m).bindPopup("Customer location").openPopup();{% if booking.provider %}L.marker([{{ booking.provider.latitude }},{{ booking.provider.longitude }}]).addTo(m).bindPopup("Provider location");{% endif %}</script>{% endblock %}

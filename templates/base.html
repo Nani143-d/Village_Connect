@@ -1,0 +1,453 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08752d">
+
+  <title>{% block title %}Village Connect{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    /* ==============================
+       ANIMATED NAVBAR
+    ============================== */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 3px 20px rgba(0, 0, 0, 0.05);
+      animation: navbarDrop 0.8s ease both;
+      transition: box-shadow 0.3s ease,
+                  background 0.3s ease;
+    }
+
+    @keyframes navbarDrop {
+      from {
+        opacity: 0;
+        transform: translateY(-35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav {
+      animation: navContent 1s ease 0.2s both;
+    }
+
+    @keyframes navContent {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Brand animation */
+
+    .brand {
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover {
+      transform: translateY(-3px);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      transition: transform 0.4s ease;
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(12deg) scale(1.12);
+    }
+
+    /* Navigation links */
+
+    .navlinks a {
+      position: relative;
+      transition: color 0.3s ease,
+                  transform 0.3s ease,
+                  background 0.3s ease;
+    }
+
+    .navlinks > a:not(.register-link):not(.nav-home)::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: #08752d;
+      border-radius: 10px;
+      transform: translateX(-50%);
+      transition: width 0.3s ease;
+    }
+
+    .navlinks > a:hover::after {
+      width: 80%;
+    }
+
+    .navlinks > a:hover {
+      color: #08752d;
+      transform: translateY(-2px);
+    }
+
+    .nav-home,
+    .register-link {
+      transition: all 0.3s ease !important;
+    }
+
+    .nav-home:hover,
+    .register-link:hover {
+      transform: translateY(-3px) scale(1.04) !important;
+      box-shadow: 0 7px 18px rgba(8, 117, 45, 0.2);
+    }
+
+    .nav-text-button {
+      cursor: pointer;
+      transition: color 0.3s ease,
+                  transform 0.3s ease;
+    }
+
+    .nav-text-button:hover {
+      color: #08752d;
+      transform: translateY(-2px);
+    }
+
+    /* ==============================
+       HOME PAGE ENTRANCE ANIMATION
+    ============================== */
+
+    .container {
+      animation: pageAppear 0.9s ease both;
+    }
+
+    @keyframes pageAppear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Smooth page scrolling */
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    /* Message animation */
+
+    .message {
+      animation: messageAppear 0.5s ease both;
+    }
+
+    @keyframes messageAppear {
+      from {
+        opacity: 0;
+        transform: translateX(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Footer animation */
+
+    .site-footer {
+      animation: footerAppear 1s ease both;
+    }
+
+    @keyframes footerAppear {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        position: sticky;
+      }
+    }
+    /* =========================================
+   VILLAGE CONNECT - LOGIN & REGISTER ANIMATION
+========================================= */
+
+/* Page entrance */
+.form-wrap.auth-page {
+    animation: authPageEnter .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes authPageEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(45px) scale(.97);
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Form card entrance */
+.auth-page .form-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(22, 131, 68, .13);
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(15, 75, 35, .09);
+    animation: authCardEnter 1s .15s cubic-bezier(.16, 1, .3, 1) both;
+    transition: box-shadow .35s ease, transform .35s ease;
+}
+
+@keyframes authCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.auth-page .form-card:hover {
+    box-shadow: 0 22px 55px rgba(15, 100, 45, .15);
+}
+
+/* Moving green light across the card */
+.auth-page .form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 65%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #08752d,
+        #a8ed72,
+        transparent
+    );
+    animation: authLightSweep 2.2s .5s ease-in-out forwards;
+    pointer-events: none;
+}
+
+@keyframes authLightSweep {
+    to {
+        left: 120%;
+    }
+}
+
+/* Input focus animation */
+.auth-page input,
+.auth-page select,
+.auth-page textarea {
+    transition: border-color .3s ease,
+                box-shadow .3s ease,
+                transform .3s ease,
+                background .3s ease;
+}
+
+.auth-page input:focus,
+.auth-page select:focus,
+.auth-page textarea:focus {
+    outline: none;
+    border-color: #168344 !important;
+    background: #fbfffb;
+    box-shadow: 0 0 0 4px rgba(22, 131, 68, .12);
+    transform: translateY(-2px);
+}
+
+/* Login and register buttons */
+.auth-page button,
+.auth-page .btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s ease,
+                box-shadow .3s ease;
+}
+
+.auth-page button:hover,
+.auth-page .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(8, 117, 45, .2);
+}
+
+.auth-page button:active,
+.auth-page .btn:active {
+    transform: scale(.97);
+}
+
+/* Heading animation */
+.auth-page h1 {
+    animation: authHeading .7s .1s ease both;
+}
+
+@keyframes authHeading {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .form-wrap.auth-page {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .auth-page .form-card {
+        border-radius: 15px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .form-wrap.auth-page,
+    .auth-page *,
+    .auth-page *::before,
+    .auth-page *::after {
+        animation: none !important;
+        transition: none !important;
+        filter: none !important;
+    }
+}
+  </style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+
+    <a class="brand" href="{% url 'home' %}">
+    <img src="{% static 'C:\Users\Dell\OneDrive\Documents\Village_Connect\static\images\village-connect-logo.png.jpeg' %}"
+         class="brand-logo"
+         alt="Village Connect Logo">
+
+    <span>
+        <strong>Village <b>Connect</b></strong>
+        <small>Connect · Book · Get Service</small>
+    </span>
+</a>
+
+    <div class="navlinks">
+
+      <a class="nav-home" href="{% url 'home' %}">
+        ⌂ <span>Home</span>
+      </a>
+
+      <a href="{% url 'home' %}#services">
+        ▦ <span>Services</span>
+      </a>
+
+      {% if user.is_authenticated %}
+
+        <a href="{% url 'dashboard' %}">
+          ▤ <span>My Bookings</span>
+        </a>
+
+        <a href="{% url 'provider_orders' %}">
+          ♙ <span>Provider Orders</span>
+        </a>
+
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="nav-text-button" type="submit">
+            Logout
+          </button>
+        </form>
+
+      {% else %}
+
+        <a class="login-link" href="{% url 'login' %}">
+          Login
+        </a>
+
+        <a class="register-link" href="{% url 'register' %}">
+          ♟ <span>Register</span>
+        </a>
+
+      {% endif %}
+
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+</main>
+
+<footer class="site-footer">
+  Village Connect
+  <span>·</span>
+  Connecting local people with trusted nearby services
+</footer>
+
+{% block scripts %}{% endblock %}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</body>
+</html>

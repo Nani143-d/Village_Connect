@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{% if selected_service %}Book {{ selected_service }}{% else %}Book a Service{% endif %} | Village Connect{% endblock %}
+{% block content %}
+<div class="form-wrap wide booking-page">
+  <a class="back-link" href="{% url 'home' %}#services">← Back to all services</a>
+  <span class="eyebrow">SERVICE BOOKING</span>
+  <h1>{% if selected_service %}Book {{ selected_service }}{% else %}Book a village service{% endif %}</h1>
+  <p class="booking-intro">{% if selected_service %}Choose the work you need under {{ selected_service }}. Only relevant options are shown below.{% else %}Choose a service category first, then select the matching work option.{% endif %}</p>
+  <form method="post" class="form-card" id="bookingForm">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="message warning">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">
+    {% for field in form %}
+      {% if field.is_hidden %}{{ field }}{% else %}
+      <div class="{% if field.name == 'details' %}full{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+      {% endif %}
+    {% endfor %}
+    </div>
+    <div class="time-hint"><b>Before you submit</b><p>Enter the correct work location and preferred time. The provider will confirm availability and charges.</p></div>
+    <button type="button" class="btn ghost" onclick="useLocation()">📍 Use my current location</button>
+    <button class="btn primary" type="submit">Submit booking request →</button>
+  </form>
+  <div class="map-panel"><h3>📍 Work / delivery location</h3><div id="bookingMap"></div><small>Drag the marker to set the exact location, or use your current location.</small></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const latInput=document.getElementById("id_latitude"), lonInput=document.getElementById("id_longitude");
+const defaultLat={{ settings_latitude|default:15.0 }}, defaultLon={{ settings_longitude|default:80.0 }};
+const map=L.map("bookingMap").setView([defaultLat,defaultLon],12);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+const marker=L.marker([defaultLat,defaultLon],{draggable:true}).addTo(map);
+function setPoint(lat,lon){latInput.value=lat.toFixed(6);lonInput.value=lon.toFixed(6);marker.setLatLng([lat,lon]);map.setView([lat,lon],14);}
+marker.on("dragend",e=>{const p=e.target.getLatLng();setPoint(p.lat,p.lng);});
+function useLocation(){if(!navigator.geolocation){alert("Geolocation is not supported by this browser.");return;}navigator.geolocation.getCurrentPosition(p=>setPoint(p.coords.latitude,p.coords.longitude),()=>alert("Allow location permission or select the location on the map."));}
+if(latInput.value&&lonInput.value){setPoint(parseFloat(latInput.value),parseFloat(lonInput.value));}
+</script>
+{% endblock %}

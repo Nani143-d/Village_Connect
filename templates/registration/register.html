@@ -1,0 +1,439 @@
+3
+{% extends "base.html" %}
+
+{% block title %}Create Account | Village Connect{% endblock %}
+
+{% block content %}
+
+<style>
+/* AUTH PAGE BACKGROUND */
+.auth-page {
+    max-width: 480px;
+    margin: 55px auto 75px;
+    padding: 15px;
+    animation: authPageEnter .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes authPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADING ANIMATION */
+.auth-heading {
+    margin-bottom: 24px;
+    animation: headingEnter .8s ease .15s both;
+}
+
+@keyframes headingEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.auth-page h1 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 900;
+    color: #173e27;
+    margin: 10px 0;
+}
+
+/* FORM CARD */
+.auth-page .form-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid #e0eee3;
+    border-radius: 20px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 15px 45px rgba(15,80,35,.09);
+    animation: formEnter .9s ease .25s both;
+    transition: box-shadow .35s ease, transform .35s ease;
+}
+
+.auth-page .form-card:hover {
+    box-shadow: 0 22px 55px rgba(15,80,35,.15);
+    transform: translateY(-3px);
+}
+
+@keyframes formEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GREEN LIGHT EFFECT */
+.auth-page .form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #08752d, #b8ff75, transparent);
+    animation: lightSweep 2s ease .8s forwards;
+}
+
+@keyframes lightSweep {
+    to { left: 130%; }
+}
+
+/* FORM FIELDS */
+.auth-page .form-card p {
+    margin-bottom: 18px;
+    animation: fieldEnter .65s ease both;
+}
+
+.auth-page .form-card p:nth-child(2) { animation-delay: .3s; }
+.auth-page .form-card p:nth-child(3) { animation-delay: .4s; }
+.auth-page .form-card p:nth-child(4) { animation-delay: .5s; }
+.auth-page .form-card p:nth-child(5) { animation-delay: .6s; }
+
+@keyframes fieldEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.auth-page .form-card label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 700;
+    color: #244b31;
+}
+
+.auth-page .form-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d9e5dc;
+    border-radius: 10px;
+    background: #fbfefb;
+    outline: none;
+    transition: all .3s ease;
+}
+
+.auth-page .form-card input:focus {
+    border-color: #08752d;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(8,117,45,.12);
+    transform: translateY(-2px);
+}
+
+/* CREATE ACCOUNT BUTTON */
+.auth-page .btn {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.auth-page .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(8,117,45,.25);
+}
+
+.auth-page .btn:active {
+    transform: scale(.96);
+}
+
+/* LOGIN LINK */
+.auth-footer {
+    margin-top: 22px;
+    text-align: center;
+    color: #647568;
+    animation: authPageEnter .8s ease .65s both;
+}
+
+.auth-footer a {
+    color: #08752d;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.auth-page .errorlist {
+    color: #c62828;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media(max-width: 500px) {
+    .auth-page {
+        margin: 30px auto 50px;
+        padding: 10px;
+    }
+
+    .auth-page .form-card {
+        padding: 22px 17px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+    .auth-page *,
+    .auth-page *::before,
+    .auth-page *::after,
+    .auth-heading,
+    .auth-footer {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ==========================================
+   VILLAGE CONNECT - PREMIUM AUTH ANIMATIONS
+========================================== */
+
+/* Floating background glow */
+.auth-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.auth-page::before,
+.auth-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: .28;
+    pointer-events: none;
+    animation: floatingGlow 7s ease-in-out infinite alternate;
+}
+
+.auth-page::before {
+    background: #43c76e;
+    top: 10%;
+    left: -80px;
+}
+
+.auth-page::after {
+    background: #b8ff75;
+    bottom: 8%;
+    right: -80px;
+    animation-delay: 2s;
+}
+
+@keyframes floatingGlow {
+    0% {
+        transform: translate(0, 0) scale(.8);
+        opacity: .16;
+    }
+    50% {
+        transform: translate(35px, -30px) scale(1.2);
+        opacity: .35;
+    }
+    100% {
+        transform: translate(-15px, 25px) scale(.95);
+        opacity: .22;
+    }
+}
+
+/* Heading animation */
+.auth-heading h1 {
+    animation: titleReveal 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        letter-spacing: 5px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: normal;
+    }
+}
+
+.auth-heading .eyebrow {
+    display: inline-block;
+    animation: eyebrowReveal .8s ease both;
+}
+
+@keyframes eyebrowReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Glowing form card */
+.auth-page .form-card {
+    animation:
+        formEnter 1s cubic-bezier(.16,1,.3,1) .2s both,
+        cardGlow 4s ease-in-out 1.5s infinite alternate;
+}
+
+@keyframes cardGlow {
+    from {
+        box-shadow: 0 12px 35px rgba(8,117,45,.08);
+    }
+    to {
+        box-shadow: 0 18px 48px rgba(8,117,45,.19);
+    }
+}
+
+/* Input hover lift */
+.auth-page .form-card input:hover {
+    border-color: #75b98a;
+    transform: translateY(-2px);
+}
+
+/* Input focus glow */
+.auth-page .form-card input:focus {
+    box-shadow:
+        0 0 0 4px rgba(8,117,45,.12),
+        0 6px 18px rgba(8,117,45,.09);
+    transform: translateY(-3px) scale(1.01);
+}
+
+/* Labels animate on hover/focus */
+.auth-page .form-card p:focus-within label {
+    color: #08752d;
+    animation: labelPulse .35s ease;
+}
+
+@keyframes labelPulse {
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+/* Button shining animation */
+.auth-page .form-card button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.auth-page .form-card button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -50%;
+    left: -80%;
+    width: 45%;
+    height: 200%;
+    background: rgba(255,255,255,.35);
+    transform: rotate(25deg);
+    transition: left .7s ease;
+}
+
+.auth-page .form-card button:hover::before {
+    left: 140%;
+}
+
+.auth-page .form-card button:hover {
+    box-shadow: 0 10px 28px rgba(8,117,45,.3);
+    transform: translateY(-4px) scale(1.025);
+}
+
+/* Button click effect */
+.auth-page .form-card button:active {
+    transform: scale(.95);
+}
+
+/* Login link animation */
+.auth-footer a {
+    display: inline-block;
+    transition: all .3s ease;
+}
+
+.auth-footer a:hover {
+    transform: translateY(-3px) scale(1.08);
+    text-shadow: 0 4px 12px rgba(8,117,45,.2);
+}
+
+/* Form card entrance depth */
+.auth-page .form-card {
+    transform-origin: center bottom;
+}
+
+/* Smooth mobile animation */
+@media(max-width: 600px) {
+    .auth-page::before,
+    .auth-page::after {
+        width: 110px;
+        height: 110px;
+        filter: blur(40px);
+    }
+
+    .auth-page .form-card:hover {
+        transform: none;
+    }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion: reduce) {
+    .auth-page *,
+    .auth-page::before,
+    .auth-page::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+<div class="form-wrap auth-page">
+
+    <div class="auth-heading">
+        <span class="eyebrow">CREATE ACCOUNT</span>
+        <h1>Join Village Connect</h1>
+        <p>Create your account and connect with trusted village services.</p>
+    </div>
+
+    <form method="post" class="form-card">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn primary" type="submit">
+            Create Account →
+        </button>
+
+    </form>
+
+    <p class="auth-footer">
+        Already registered?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+</div>
+
+{% endblock %}

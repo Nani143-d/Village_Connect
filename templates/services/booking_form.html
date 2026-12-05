@@ -1,0 +1,843 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if selected_service %}
+    Book {{ selected_service }}
+  {% else %}
+    Book a Service
+  {% endif %} | Village Connect
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   VILLAGE CONNECT - PREMIUM ANIMATED FORM
+========================================== */
+
+.booking-page {
+    position: relative;
+    isolation: isolate;
+    animation: pageEntrance .9s ease both;
+}
+
+@keyframes pageEntrance {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animated background glow */
+.booking-page::before,
+.booking-page::after {
+    content: "";
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: .13;
+    z-index: -1;
+    pointer-events: none;
+    animation: backgroundFloat 9s ease-in-out infinite alternate;
+}
+
+.booking-page::before {
+    background: #20a65a;
+    top: 18%;
+    left: -150px;
+}
+
+.booking-page::after {
+    background: #a5d96b;
+    bottom: 8%;
+    right: -150px;
+    animation-delay: -4s;
+}
+
+@keyframes backgroundFloat {
+    from { transform: translate(0, 0) scale(.9); }
+    to { transform: translate(55px, 45px) scale(1.2); }
+}
+
+/* Main booking card */
+.booking-page .form-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #d9eadc;
+    border-radius: 20px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 12px 35px rgba(20,90,45,.09);
+    animation: cardEntrance 1s cubic-bezier(.2,.8,.2,1) both,
+               cardFloat 6s ease-in-out 1.2s infinite;
+    transition: box-shadow .4s ease;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.booking-page .form-card:hover {
+    box-shadow: 0 20px 50px rgba(20,90,45,.15);
+}
+
+/* Continuously moving green light */
+.booking-page .form-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #168344,
+        #b8ff75,
+        #168344,
+        transparent
+    );
+    animation: borderLight 4s linear infinite;
+}
+
+@keyframes borderLight {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Animated form fields */
+.booking-page .form-grid > div {
+    animation: fieldEntrance .7s cubic-bezier(.2,.8,.2,1) both;
+    transition: transform .3s ease;
+}
+
+.booking-page .form-grid > div:nth-child(1) { animation-delay: .1s; }
+.booking-page .form-grid > div:nth-child(2) { animation-delay: .18s; }
+.booking-page .form-grid > div:nth-child(3) { animation-delay: .26s; }
+.booking-page .form-grid > div:nth-child(4) { animation-delay: .34s; }
+.booking-page .form-grid > div:nth-child(5) { animation-delay: .42s; }
+.booking-page .form-grid > div:nth-child(6) { animation-delay: .50s; }
+.booking-page .form-grid > div:nth-child(7) { animation-delay: .58s; }
+.booking-page .form-grid > div:nth-child(8) { animation-delay: .66s; }
+.booking-page .form-grid > div:nth-child(9) { animation-delay: .74s; }
+.booking-page .form-grid > div:nth-child(10) { animation-delay: .82s; }
+.booking-page .form-grid > div:nth-child(11) { animation-delay: .90s; }
+.booking-page .form-grid > div:nth-child(12) { animation-delay: .98s; }
+
+@keyframes fieldEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Labels */
+.booking-page .form-grid label,
+.booking-page .time-label {
+    color: #245b37;
+    transition: color .3s ease;
+}
+
+.booking-page .form-grid > div:focus-within label {
+    color: #168344;
+}
+
+/* Input animation */
+.booking-page .form-grid input:not([type="hidden"]),
+.booking-page .form-grid select,
+.booking-page .form-grid textarea {
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease,
+        transform .3s ease;
+}
+
+.booking-page .form-grid input:hover,
+.booking-page .form-grid select:hover,
+.booking-page .form-grid textarea:hover {
+    border-color: #8bc69b;
+}
+
+.booking-page .form-grid input:focus,
+.booking-page .form-grid select:focus,
+.booking-page .form-grid textarea:focus {
+    outline: none;
+    border-color: #168344 !important;
+    background: #f8fff9;
+    box-shadow: 0 0 0 4px rgba(22,131,68,.12);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   AM / PM TIME PICKER
+========================================== */
+
+.time-field {
+    width: 100%;
+    animation: fieldEntrance .7s ease both;
+}
+
+.time-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #245b37;
+}
+
+.time-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg,#f1fff3,#ffffff,#f5fff6);
+    background-size: 200% 200%;
+    border: 1px solid #dceadd;
+    border-radius: 13px;
+    transition: all .35s ease;
+    animation: timeBackground 5s ease infinite;
+}
+
+@keyframes timeBackground {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.time-input-group:focus-within {
+    border-color: #168344;
+    box-shadow: 0 8px 25px rgba(22,131,68,.16);
+    transform: translateY(-3px);
+}
+
+.time-number {
+    width: 75px;
+    height: 48px;
+    border: 1px solid #dceadd;
+    border-radius: 9px;
+    background: white;
+    color: #176b37;
+    font-size: 21px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: all .3s ease;
+}
+
+.time-number:focus {
+    background: #effff2;
+    border-color: #168344;
+    box-shadow: 0 0 0 3px rgba(22,131,68,.12);
+    transform: scale(1.04);
+}
+
+.time-number::placeholder {
+    color: #a4b4a5;
+    font-weight: 500;
+}
+
+.time-separator {
+    font-size: 24px;
+    font-weight: 800;
+    color: #168344;
+    animation: colonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes colonPulse {
+    50% { opacity: .35; }
+}
+
+.time-period {
+    height: 48px;
+    min-width: 82px;
+    padding: 0 12px;
+    border: 1px solid #dceadd;
+    border-radius: 9px;
+    background: white;
+    color: #176b37;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    transition: all .3s ease;
+}
+
+.time-period:focus {
+    border-color: #168344;
+    box-shadow: 0 0 0 3px rgba(22,131,68,.12);
+}
+
+/* ==========================================
+   BUTTON ANIMATION
+========================================== */
+
+.booking-page .btn {
+    position: relative;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+.booking-page .btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 55%;
+    height: 200%;
+    background: rgba(255,255,255,.25);
+    transform: rotate(25deg);
+    transition: left .6s ease;
+    pointer-events: none;
+}
+
+.booking-page .btn:hover::after {
+    left: 150%;
+}
+
+.booking-page .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(22,131,68,.2);
+}
+
+.booking-page .btn:active {
+    transform: scale(.96);
+}
+
+.booking-page .btn.primary {
+    animation: buttonGlow 3s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(22,131,68,0); }
+    50% { box-shadow: 0 0 17px rgba(22,131,68,.22); }
+}
+
+/* GPS button */
+#gpsButton {
+    transition: all .3s ease;
+}
+
+#gpsButton:hover {
+    background: #e9f8ed;
+    border-color: #168344;
+}
+
+/* Hint box */
+.booking-page .time-hint {
+    animation: fieldEntrance .8s ease both;
+    transition: all .3s ease;
+}
+
+.booking-page .time-hint:hover {
+    transform: translateY(-2px);
+}
+
+/* Map animation */
+.booking-page .map-panel {
+    animation: mapEntrance 1s ease both;
+    animation-delay: .4s;
+    transition: all .4s ease;
+}
+
+.booking-page .map-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(20,90,45,.12);
+}
+
+@keyframes mapEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media(max-width:480px) {
+    .time-input-group {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .time-number {
+        flex: 1;
+        width: 0;
+        min-width: 0;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .time-period {
+        min-width: 70px;
+        height: 45px;
+        padding: 0 5px;
+        font-size: 14px;
+    }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion:reduce) {
+    .booking-page *,
+    .booking-page *::before,
+    .booking-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+
+<div class="form-wrap wide booking-page">
+
+  <a class="back-link" href="{% url 'home' %}#services">
+    ← Back to all services
+  </a>
+
+  <span class="eyebrow">SERVICE BOOKING</span>
+
+  <h1>
+    {% if selected_service %}
+      Book {{ selected_service }}
+    {% else %}
+      Book a village service
+    {% endif %}
+  </h1>
+
+  <p class="booking-intro">
+    {% if selected_service %}
+      Choose the work you need under {{ selected_service }}.
+      Only relevant options are shown below.
+    {% else %}
+      Choose a service category first, then select the matching work option.
+    {% endif %}
+  </p>
+
+  <form method="post" class="form-card" id="bookingForm">
+
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="message warning">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="form-grid">
+
+      {% for field in form %}
+
+        {% if field.is_hidden %}
+
+          {{ field }}
+
+        {% elif field.name == "start_time" or field.name == "end_time" %}
+
+          <div class="time-field">
+
+            <label class="time-label">
+              {{ field.label }}
+            </label>
+
+            <div class="time-input-group">
+
+              <input
+                type="text"
+                id="{{ field.name }}_hour"
+                class="time-number"
+                placeholder="HH"
+                maxlength="2"
+                inputmode="numeric"
+                autocomplete="off"
+                aria-label="{{ field.label }} hour"
+                required
+              >
+
+              <span class="time-separator">:</span>
+
+              <input
+                type="text"
+                id="{{ field.name }}_minute"
+                class="time-number"
+                placeholder="MM"
+                maxlength="2"
+                inputmode="numeric"
+                autocomplete="off"
+                aria-label="{{ field.label }} minute"
+                required
+              >
+
+              <select
+                id="{{ field.name }}_period"
+                class="time-period"
+                aria-label="{{ field.label }} AM or PM"
+                required
+              >
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+
+            </div>
+
+            <input
+              type="hidden"
+              name="{{ field.html_name }}"
+              id="{{ field.id_for_label }}"
+              value="{{ field.value|default:'' }}"
+            >
+
+            {% for error in field.errors %}
+              <small class="error">{{ error }}</small>
+            {% endfor %}
+
+          </div>
+
+        {% else %}
+
+          <div class="{% if field.name == 'details' %}full{% endif %}">
+
+            <label for="{{ field.id_for_label }}">
+              {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+              <small>{{ field.help_text }}</small>
+            {% endif %}
+
+            {% for error in field.errors %}
+              <small class="error">{{ error }}</small>
+            {% endfor %}
+
+          </div>
+
+        {% endif %}
+
+      {% endfor %}
+
+    </div>
+
+    <div class="time-hint">
+      <b>Before you submit</b>
+      <p>
+        Enter the correct work location and preferred time.
+        The provider will confirm availability and charges.
+      </p>
+    </div>
+
+    <div class="location-actions">
+
+      <button type="button" class="btn ghost" id="gpsButton">
+        📍 Use my current location
+      </button>
+
+      <button class="btn primary" type="submit">
+        Submit booking request →
+      </button>
+
+    </div>
+
+    <p
+      id="locationMessage"
+      class="location-message"
+      aria-live="polite">
+    </p>
+
+  </form>
+
+  <div class="map-panel">
+
+    <h3>📍 Work / delivery location</h3>
+
+    <div id="bookingMap"></div>
+
+    <small>
+      Click on the map, drag the marker, or use GPS to select
+      your exact work or delivery location.
+    </small>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+/* =====================================
+   MANUAL AM / PM TIME PICKER
+===================================== */
+
+function setupTimePicker(fieldName) {
+
+    const hour = document.getElementById(fieldName + "_hour");
+    const minute = document.getElementById(fieldName + "_minute");
+    const period = document.getElementById(fieldName + "_period");
+    const hidden = document.getElementById("id_" + fieldName);
+
+    if (!hour || !minute || !period || !hidden) {
+        console.error("Time field missing:", fieldName);
+        return;
+    }
+
+    if (hidden.value) {
+
+        const parts = hidden.value.split(":");
+
+        let h = parseInt(parts[0], 10);
+        let m = parseInt(parts[1], 10);
+
+        period.value = h >= 12 ? "PM" : "AM";
+
+        h = h % 12 || 12;
+
+        hour.value = String(h).padStart(2, "0");
+        minute.value = String(m).padStart(2, "0");
+
+    } else {
+
+        hour.value = fieldName === "start_time" ? "09" : "06";
+        minute.value = "00";
+        period.value = fieldName === "start_time" ? "AM" : "PM";
+
+    }
+
+    function updateTime() {
+
+        const h = Number(hour.value);
+        const m = Number(minute.value);
+
+        if (
+            hour.value.length === 0 ||
+            minute.value.length === 0 ||
+            !Number.isInteger(h) ||
+            !Number.isInteger(m) ||
+            h < 1 || h > 12 ||
+            m < 0 || m > 59
+        ) {
+            hidden.value = "";
+            return;
+        }
+
+        let convertedHour = h;
+
+        if (period.value === "PM" && h !== 12) {
+            convertedHour += 12;
+        }
+
+        if (period.value === "AM" && h === 12) {
+            convertedHour = 0;
+        }
+
+        hidden.value =
+            String(convertedHour).padStart(2, "0") +
+            ":" +
+            String(m).padStart(2, "0");
+    }
+
+    function numberOnly(input) {
+
+        input.addEventListener("input", function() {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 2);
+            updateTime();
+        });
+
+        input.addEventListener("blur", function() {
+            if (this.value) {
+                this.value = this.value.padStart(2, "0");
+            }
+            updateTime();
+        });
+    }
+
+    numberOnly(hour);
+    numberOnly(minute);
+
+    period.addEventListener("change", updateTime);
+
+    updateTime();
+}
+
+setupTimePicker("start_time");
+setupTimePicker("end_time");
+
+
+/* =====================================
+   VALIDATE TIME BEFORE SUBMIT
+===================================== */
+
+document.getElementById("bookingForm").addEventListener(
+    "submit",
+    function(event) {
+
+        const start = document.getElementById("id_start_time");
+        const end = document.getElementById("id_end_time");
+
+        if (!start || !end || !start.value || !end.value) {
+            event.preventDefault();
+            alert("Please enter valid Start Time and End Time.");
+        }
+    }
+);
+
+
+/* =====================================
+   GOOGLE MAP BOOKING LOCATION
+===================================== */
+
+function initBookingMap() {
+
+    const latInput = document.getElementById("id_latitude");
+    const lonInput = document.getElementById("id_longitude");
+    const message = document.getElementById("locationMessage");
+    const gpsButton = document.getElementById("gpsButton");
+    const mapElement = document.getElementById("bookingMap");
+
+    if (!latInput || !lonInput || !mapElement) {
+        if (message) {
+            message.textContent = "Location fields are missing.";
+        }
+        return;
+    }
+
+    const defaultPosition = {
+        lat: 15.0,
+        lng: 80.0
+    };
+
+    const map = new google.maps.Map(mapElement, {
+        center: defaultPosition,
+        zoom: 13,
+        mapTypeControl: true,
+        streetViewControl: true,
+        fullscreenControl: true
+    });
+
+    const marker = new google.maps.Marker({
+        position: defaultPosition,
+        map: map,
+        draggable: true,
+        title: "Selected booking location"
+    });
+
+    function setPoint(lat, lng) {
+
+        latInput.value = lat.toFixed(6);
+        lonInput.value = lng.toFixed(6);
+
+        const position = {
+            lat: lat,
+            lng: lng
+        };
+
+        marker.setPosition(position);
+        map.setCenter(position);
+        map.setZoom(17);
+
+        message.textContent =
+            "Your booking location has been selected successfully.";
+    }
+
+    map.addListener("click", function(event) {
+        setPoint(
+            event.latLng.lat(),
+            event.latLng.lng()
+        );
+    });
+
+    marker.addListener("dragend", function(event) {
+        setPoint(
+            event.latLng.lat(),
+            event.latLng.lng()
+        );
+    });
+
+    gpsButton.addEventListener("click", function() {
+
+        if (!navigator.geolocation) {
+            message.textContent = "GPS is not supported.";
+            return;
+        }
+
+        gpsButton.disabled = true;
+        gpsButton.textContent = "Getting location...";
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                setPoint(
+                    position.coords.latitude,
+                    position.coords.longitude
+                );
+
+                gpsButton.disabled = false;
+                gpsButton.textContent =
+                    "📍 Use my current location";
+            },
+
+            function() {
+
+                message.textContent =
+                    "Unable to get location. Please allow GPS permission.";
+
+                gpsButton.disabled = false;
+                gpsButton.textContent =
+                    "📍 Use my current location";
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 20000
+            }
+        );
+    });
+
+    const savedLat = parseFloat(latInput.value);
+    const savedLon = parseFloat(lonInput.value);
+
+    if (
+        Number.isFinite(savedLat) &&
+        Number.isFinite(savedLon)
+    ) {
+        setPoint(savedLat, savedLon);
+    } else {
+        message.textContent =
+            "Click the map or use GPS to select your location.";
+    }
+}
+
+window.initBookingMap = initBookingMap;
+
+</script>
+
+<script
+    src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key|urlencode }}&callback=initBookingMap"
+    async
+    defer>
+</script>
+
+{% endblock %}

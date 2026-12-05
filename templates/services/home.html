@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Village Connect | Local Services{% endblock %}
+
+{% block extra_head %}
+<style>
+
+/* =================================
+   HERO SECTION ANIMATIONS
+================================= */
+
+.vc-hero {
+    position: relative;
+    overflow: hidden;
+    animation: heroReveal 1s ease both;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vc-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.vc-kicker {
+    display: inline-block;
+    animation: fadeSlideUp 0.8s ease both;
+}
+
+.vc-hero h1 {
+    animation: fadeSlideUp 1s ease 0.2s both;
+}
+
+.vc-hero h1 span {
+    display: inline-block;
+    animation: greenTextGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes greenTextGlow {
+    from {
+        text-shadow: 0 0 0 rgba(8,117,45,0);
+    }
+    to {
+        text-shadow: 0 0 18px rgba(8,117,45,0.22);
+    }
+}
+
+.vc-hero p {
+    animation: fadeSlideUp 1s ease 0.4s both;
+}
+
+.vc-benefits {
+    animation: fadeSlideUp 1s ease 0.6s both;
+}
+
+.vc-benefits span {
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.vc-benefits span:hover {
+    transform: translateY(-4px);
+    color: #08752d;
+}
+
+.vc-primary-btn {
+    display: inline-block;
+    animation: fadeSlideUp 1s ease 0.8s both;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.vc-primary-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 25px rgba(8,117,45,0.25);
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   SERVICES SECTION
+================================= */
+
+.vc-services-section {
+    animation: fadeSlideUp 1s ease 0.3s both;
+}
+
+.vc-section-heading h2 {
+    animation: fadeSlideUp 0.8s ease both;
+}
+
+.vc-count {
+    transition: transform 0.3s ease;
+}
+
+.vc-count:hover {
+    transform: scale(1.08);
+}
+
+/* Service cards appear one by one */
+
+.vc-service-card {
+    opacity: 0;
+    animation: cardAppear 0.7s ease forwards;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.vc-service-card:nth-child(1) { animation-delay: 0.10s; }
+.vc-service-card:nth-child(2) { animation-delay: 0.20s; }
+.vc-service-card:nth-child(3) { animation-delay: 0.30s; }
+.vc-service-card:nth-child(4) { animation-delay: 0.40s; }
+.vc-service-card:nth-child(5) { animation-delay: 0.50s; }
+.vc-service-card:nth-child(6) { animation-delay: 0.60s; }
+.vc-service-card:nth-child(7) { animation-delay: 0.70s; }
+.vc-service-card:nth-child(8) { animation-delay: 0.80s; }
+.vc-service-card:nth-child(9) { animation-delay: 0.90s; }
+.vc-service-card:nth-child(10) { animation-delay: 1s; }
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.vc-service-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.13);
+}
+
+/* Service image zoom */
+
+.vc-service-photo {
+    background-size: cover;
+    background-position: center;
+    transition: background-size 0.5s ease,
+                filter 0.5s ease;
+}
+
+.vc-service-card:hover .vc-service-photo {
+    background-size: 115% 115%;
+    filter: brightness(1.08);
+}
+
+.vc-service-photo span {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.vc-service-card:hover .vc-service-photo span {
+    transform: scale(1.25) rotate(-8deg);
+}
+
+.vc-card-arrow {
+    transition: transform 0.3s ease;
+}
+
+.vc-service-card:hover .vc-card-arrow {
+    transform: translateX(7px);
+}
+
+/* =================================
+   HOW IT WORKS
+================================= */
+
+.vc-how-section {
+    animation: fadeSlideUp 1s ease both;
+}
+
+.vc-how-grid article {
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.vc-how-grid article:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.vc-how-grid article > span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.vc-how-grid article:hover > span {
+    transform: scale(1.15);
+}
+
+/* =================================
+   RESPONSIVE & ACCESSIBILITY
+================================= */
+
+@media (max-width: 768px) {
+    .vc-hero h1 {
+        animation-delay: 0.1s;
+    }
+
+    .vc-service-card {
+        animation-delay: 0.1s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-hero *,
+    .vc-services-section *,
+    .vc-how-section * {
+        animation: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="vc-hero">
+
+    <div class="vc-hero-content">
+
+        <span class="vc-kicker">
+            WELCOME TO YOUR VILLAGE
+        </span>
+
+        <h1>
+            Your Village,<br>
+            <span>Our Services.</span>
+        </h1>
+
+        <p>
+            Find trusted local service providers within 20 km
+            of your village. Book easily and support local workers!
+        </p>
+
+        <div class="vc-benefits">
+            <span>✓ Trusted Providers</span>
+            <span>⚡ Quick Booking</span>
+            <span>📍 Nearby Services</span>
+        </div>
+
+        <a href="#services" class="vc-primary-btn">
+            Explore Services →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="vc-services-section" id="services">
+
+    <div class="vc-section-heading">
+
+        <div>
+            <span class="vc-kicker">
+                WHAT DO YOU NEED?
+            </span>
+
+            <h2>Explore Village Services</h2>
+
+            <p>
+                Choose a service to see its relevant booking options.
+            </p>
+        </div>
+
+        <span class="vc-count">10 SERVICES</span>
+
+    </div>
+
+
+    <div class="vc-service-grid">
+
+        {% for key,icon,name,desc,image in service_cards %}
+
+        <a class="vc-service-card"
+           href="{% url 'book_service_type' key %}">
+
+            <div class="vc-service-photo"
+                 style="background-image: url('{{ image }}');">
+
+                <span>{{ icon }}</span>
+
+            </div>
+
+            <div class="vc-service-info">
+
+                <div>
+                    <h3>{{ name }}</h3>
+                    <p>{{ desc }}</p>
+                </div>
+
+                <span class="vc-card-arrow">→</span>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS SECTION -->
+
+<section class="vc-how-section">
+
+    <div>
+
+        <span class="vc-kicker">SIMPLE & LOCAL</span>
+
+        <h2>How Village Connect Works</h2>
+
+        <p>
+            Get connected with local providers in three simple steps.
+        </p>
+
+    </div>
+
+
+    <div class="vc-how-grid">
+
+        <article>
+            <span>01</span>
+            <h3>Choose a Service</h3>
+            <p>Select the service you need.</p>
+        </article>
+
+        <article>
+            <span>02</span>
+            <h3>Share Your Details</h3>
+            <p>Choose work, date, time and location.</p>
+        </article>
+
+        <article>
+            <span>03</span>
+            <h3>Get It Done</h3>
+            <p>Connect with a nearby provider.</p>
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

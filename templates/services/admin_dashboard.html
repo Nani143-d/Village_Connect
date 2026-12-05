@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.admin-container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 20px;
+}
+.admin-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000012;
+    border: 1px solid #e8eee9;
+}
+.stat-card h2 {
+    font-size: 28px;
+    margin: 8px 0;
+    color: #16834b;
+}
+.stat-card p {
+    color: #64748b;
+    margin: 0;
+}
+.admin-table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+.admin-table th, .admin-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+.admin-table th {
+    background: #f3f7f4;
+}
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.pending { background: #fff0c2; color: #936000; }
+.accepted { background: #dbeafe; color: #1d4ed8; }
+.rejected, .cancelled { background: #fee2e2; color: #b91c1c; }
+.completed { background: #dcfce7; color: #15803d; }
+.action-btn {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+.accept-btn { background: #16834b; }
+.reject-btn { background: #dc3545; }
+.filter-select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+</style>
+
+<div class="admin-container">
+
+    <h1 class="admin-title">Village Connect Admin Dashboard</h1>
+    <p>Manage customer bookings and service providers.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding:12px;margin:10px 0;border-radius:8px;background:#edf7ef;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+            <p>Total Bookings</p>
+            <h2>{{ stats.total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2>{{ stats.pending }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Accepted</p>
+            <h2>{{ stats.accepted }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Rejected</p>
+            <h2>{{ stats.rejected }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2>{{ stats.completed }}</h2>
+        </div>
+
+    </div>
+
+    <h2>Booking Management</h2>
+
+    <form method="GET" style="margin:15px 0;">
+        <select name="status" class="filter-select">
+            <option value="">All Bookings</option>
+            <option value="pending" {% if selected_status == "pending" %}selected{% endif %}>Pending</option>
+            <option value="accepted" {% if selected_status == "accepted" %}selected{% endif %}>Accepted</option>
+            <option value="rejected" {% if selected_status == "rejected" %}selected{% endif %}>Rejected</option>
+            <option value="in_progress" {% if selected_status == "in_progress" %}selected{% endif %}>In Progress</option>
+            <option value="completed" {% if selected_status == "completed" %}selected{% endif %}>Completed</option>
+            <option value="cancelled" {% if selected_status == "cancelled" %}selected{% endif %}>Cancelled</option>
+        </select>
+
+        <button type="submit" class="action-btn accept-btn">
+            Filter
+        </button>
+    </form>
+
+    <div class="admin-table-wrap">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Provider</th>
+                    <th>Status</th>
+                    <th>Admin Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                <tr>
+                    <td>{{ booking.order_id }}</td>
+
+                    <td>{{ booking.customer.username }}</td>
+
+                    <td>{{ booking.phone }}</td>
+
+                    <td>{{ booking.get_service_type_display }}</td>
+
+                    <td>{{ booking.booking_date }}</td>
+
+                    <td>
+                        {% if booking.provider %}
+                            {{ booking.provider.user.username }}
+                        {% else %}
+                            Not assigned
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="status {{ booking.status }}">
+                            {{ booking.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        {% if booking.status == "pending" %}
+
+                        <form method="POST"
+                              action="{% url 'admin_update_booking' booking.id 'accept' %}"
+                              style="display:inline;">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="action-btn accept-btn">
+                                Accept
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'admin_update_booking' booking.id 'reject' %}"
+                              style="display:inline;">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="action-btn reject-btn">
+                                Reject
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                            No action available
+
+                        {% endif %}
+
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8">No bookings found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

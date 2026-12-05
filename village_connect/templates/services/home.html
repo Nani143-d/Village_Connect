@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Village Connect | Local Services at Your Fingertips{% endblock %}
+{% block content %}
+<section class="vc-hero">
+  <div class="vc-hero-content">
+    <span class="vc-kicker">WELCOME TO {{ village_name|default:'YOUR VILLAGE'|upper }}</span>
+    <h1>Your Village,<br><span>Our Service.</span></h1>
+    <p>Find trusted local service providers within <strong>{{ radius }} km</strong> of your village. Book the help you need, right when you need it.</p>
+    <div class="vc-benefits">
+      <span><b>✓</b> Trusted providers</span><span><b>⚡</b> Quick booking</span><span><b>⌖</b> Nearby services</span>
+    </div>
+    <a class="vc-primary-btn" href="#services">Explore Services <span>→</span></a>
+  </div>
+  <div class="vc-hero-visual" aria-label="Green agricultural fields and village landscape">
+    <div class="vc-sun"></div><div class="vc-hill vc-hill-back"></div><div class="vc-hill vc-hill-front"></div>
+    <div class="vc-village-house">⌂</div><div class="vc-tractor-art">🚜</div>
+    <div class="vc-hero-tag"><strong>{{ radius }} km</strong><span>Local service area</span></div>
+  </div>
+</section>
+
+<section class="vc-services-section" id="services">
+  <div class="vc-section-heading">
+    <div><span class="vc-kicker">WHAT DO YOU NEED?</span><h2>Explore village services</h2><p>Choose a service to see only its relevant booking options.</p></div>
+    <span class="vc-count">10 SERVICES</span>
+  </div>
+  <div class="vc-service-grid">
+    {% for key,icon,name,desc,image in service_cards %}
+    <a class="vc-service-card" href="{% url 'book_service_type' key %}">
+      <div class="vc-service-photo" style="background-image:url('{{ image }}')"><span>{{ icon }}</span></div>
+      <div class="vc-service-info"><div><h3>{{ name }}</h3><p>{{ desc }}</p></div><span class="vc-card-arrow" aria-hidden="true">→</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="vc-how-section">
+  <div><span class="vc-kicker">SIMPLE & LOCAL</span><h2>How Village Connect works</h2><p>Get connected with local providers in three simple steps.</p></div>
+  <div class="vc-how-grid">
+    <article><span>01</span><h3>Choose a service</h3><p>Select the exact service you need from our 10 categories.</p></article>
+    <article><span>02</span><h3>Share your details</h3><p>Choose the work option, date, time and your location.</p></article>
+    <article><span>03</span><h3>Get it done</h3><p>A nearby provider can respond to your booking request.</p></article>
+  </div>
+</section>
+<section class="vc-bottom-banner"><div><span class="vc-kicker">SUPPORT YOUR COMMUNITY</span><h2>Local people. Local services. Stronger villages.</h2><p>Book nearby and support service providers in your area.</p></div>{% if user.is_authenticated %}<a class="vc-primary-btn" href="{% url 'dashboard' %}">My Bookings →</a>{% else %}<a class="vc-primary-btn" href="{% url 'register' %}">Join Village Connect →</a>{% endif %}</section>
+{% endblock %}

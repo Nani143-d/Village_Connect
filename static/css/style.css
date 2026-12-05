@@ -1,0 +1,1472 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap');
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+:root {
+    --bg: #f5f8f1;
+    --white: #ffffff;
+    --ink: #17251b;
+    --muted: #68756b;
+    --green: #08752d;
+    --deep: #063d1b;
+    --lime: #b9ed61;
+    --line: #e1e8dc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+}
+
+a {
+    color: var(--green);
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =====================================
+   2. NAVBAR - DESKTOP
+===================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 2px 16px #0b35120c;
+    animation: navEnter .7s ease both;
+}
+
+.nav {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 76px;
+    margin: auto;
+    padding: 10px clamp(18px, 4vw, 64px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: transparent;
+    border: 0;
+}
+
+/* Logo and brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: var(--deep);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.brand:hover {
+    transform: scale(1.03);
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand-mark {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #e7f5d8, #b8e58b);
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    color: var(--green);
+}
+
+.brand strong {
+    display: block;
+    font: 900 21px Manrope, sans-serif;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+}
+
+.brand strong b {
+    color: var(--green);
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: #667568;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+
+/* Navigation links */
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(10px, 1.8vw, 25px);
+}
+
+.navlinks a,
+.nav-text-button {
+    color: #26372a;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.navlinks a:hover,
+.nav-text-button:hover {
+    color: var(--green);
+    transform: translateY(-2px);
+}
+
+.navlinks form {
+    margin: 0;
+}
+
+.nav-home,
+.navlinks .nav-home {
+    background: var(--green);
+    color: white !important;
+    padding: 11px 18px;
+    border-radius: 30px;
+}
+
+.nav-home:hover {
+    background: #055d22;
+}
+
+.navlinks .login-link {
+    border: 1px solid #9cbea0;
+    border-radius: 30px;
+    padding: 10px 18px;
+    color: var(--green);
+}
+
+.navlinks .register-link {
+    background: var(--green);
+    color: white;
+    border-radius: 30px;
+    padding: 11px 18px;
+}
+
+.nav-text-button {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* =====================================
+   3. MAIN CONTAINER
+===================================== */
+
+.container {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 0 clamp(16px, 3vw, 48px) 50px;
+}
+
+/* =====================================
+   4. PROFESSIONAL VILLAGE HERO
+===================================== */
+
+.vc-hero {
+    width: 100vw;
+    max-width: none;
+    min-height: 490px;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    padding: 60px clamp(22px, 7vw, 100px);
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    position: relative;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.96) 0%,
+            rgba(255,255,255,.91) 32%,
+            rgba(255,255,255,.62) 52%,
+            rgba(255,255,255,.10) 100%
+        ),
+        url("/static/images/village-hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 0;
+}
+
+/* Hero text stays on LEFT */
+
+.vc-hero-content {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto 0 0;
+    padding: 15px 0;
+
+    position: relative;
+    z-index: 2;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+
+    animation: heroTextEnter 1s ease both;
+}
+
+.vc-kicker,
+.hero-label {
+    color: #08752d;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.vc-hero-content h1 {
+    margin: 18px 0;
+    color: #102018;
+    font: 900 clamp(42px, 5.5vw, 72px)/1.05 Manrope, sans-serif;
+    letter-spacing: -2.5px;
+    text-shadow: 0 2px 8px #ffffff70;
+}
+
+.vc-hero-content h1 span {
+    color: #07812e;
+}
+
+.vc-hero-content > p {
+    max-width: 540px;
+    margin: 0;
+    color: #263b31;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.vc-benefits,
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 25px 0;
+    color: #155c2b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.vc-benefits span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.vc-benefits b {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+}
+
+.vc-primary-btn,
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 23px;
+    border-radius: 30px;
+    background: var(--green);
+    color: white !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px #08752d30;
+    transition: .3s;
+}
+
+.vc-primary-btn:hover,
+.hero-button:hover {
+    background: #055d22;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #08752d40;
+}
+
+.vc-primary-btn span {
+    font-size: 19px;
+}
+
+/* Optional hero visual, if used in your HTML */
+
+.vc-hero-visual {
+    display: none;
+}
+
+/* =====================================
+   5. SERVICE SECTION
+===================================== */
+
+.vc-services-section {
+    padding: 42px 0 12px;
+}
+
+.vc-section-heading,
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0 22px;
+}
+
+.vc-section-heading h2,
+.section-head h2 {
+    margin: 7px 0;
+    color: #132319;
+    font: 900 clamp(25px, 3vw, 34px) Manrope, sans-serif;
+    letter-spacing: -1px;
+}
+
+.vc-section-heading p,
+.section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.vc-count,
+.service-count {
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: #e6f3df;
+    color: #167036;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Service grid */
+
+.vc-service-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Service card */
+
+.vc-service-card,
+.service-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e6ece2;
+    border-radius: 16px;
+    background: white;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 5px 17px #19391b0c;
+    transition: .3s;
+}
+
+.vc-service-card:hover,
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: #b6d7aa;
+    box-shadow: 0 15px 28px #19391b18;
+}
+
+.vc-service-photo {
+    height: 115px;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-color: #dcebd5;
+    transition: filter .3s;
+}
+
+.vc-service-card:hover .vc-service-photo {
+    filter: brightness(1.08);
+}
+
+.vc-service-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #092b1740, transparent 65%);
+}
+
+.vc-service-photo > span {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 11px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #ffffffed;
+    font-size: 20px;
+}
+
+.vc-service-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px;
+}
+
+.vc-service-info h3 {
+    margin: 0 0 5px;
+    font: 800 14px Manrope, sans-serif;
+}
+
+.vc-service-info p {
+    min-height: 28px;
+    margin: 0;
+    color: #748074;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.vc-card-arrow {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 17px;
+}
+
+/* Older service card layout */
+
+.service-card {
+    padding: 23px;
+}
+
+.service-card > span {
+    font-size: 30px;
+}
+
+.service-card h3 {
+    margin: 14px 0 8px;
+}
+
+.service-card p {
+    min-height: 45px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.service-card b {
+    color: var(--green);
+    font-size: 13px;
+}
+
+/* =====================================
+   6. HOW IT WORKS
+===================================== */
+
+.vc-how-section,
+.how {
+    margin: 45px 0 28px;
+    padding: 35px;
+    border-radius: 22px;
+    background: #073f1d;
+    color: white;
+}
+
+.vc-how-section {
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.vc-how-section .vc-kicker,
+.how .eyebrow {
+    color: var(--lime);
+}
+
+.vc-how-section h2,
+.how h2 {
+    color: white;
+    font-size: 30px;
+}
+
+.vc-how-section > div > p,
+.how p {
+    color: #c8d9c9;
+    line-height: 1.7;
+}
+
+.vc-how-grid,
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.vc-how-grid article {
+    padding-left: 16px;
+    border-left: 1px solid #ffffff38;
+}
+
+.vc-how-grid article > span,
+.steps b {
+    color: var(--lime);
+    font: 900 23px Manrope;
+}
+
+.vc-how-grid h3 {
+    margin: 10px 0 7px;
+    color: white;
+    font-size: 14px;
+}
+
+.vc-how-grid p,
+.steps p {
+    color: #d0dfd0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   7. BUTTONS
+===================================== */
+
+.btn {
+    display: inline-block;
+    padding: 13px 19px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.primary {
+    background: var(--green);
+    color: white;
+}
+
+.ghost {
+    background: white;
+    color: var(--green);
+    border: 1px solid #cbd8c8;
+}
+
+.danger {
+    background: #fff0ed;
+    color: #a4382c;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(.97);
+}
+
+/* =====================================
+   8. FORMS AND BOOKING PAGES
+===================================== */
+
+.form-wrap {
+    max-width: 560px;
+    margin: 25px auto;
+}
+
+.form-wrap.wide {
+    max-width: 850px;
+}
+
+.form-wrap h1,
+.page-title h1 {
+    margin: 10px 0;
+    font-size: 38px;
+}
+
+.form-card {
+    margin-top: 20px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 12px 35px #19391b0a;
+}
+
+.form-card p {
+    margin: 0 0 17px;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8e0d5;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    outline: 2px solid #b6d69d;
+    border-color: var(--green);
+}
+
+.form-card ul.errorlist,
+.form-card .error {
+    color: #a4382c;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+.form-grid small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+.time-hint {
+    margin: 20px 0;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f0f6e9;
+    font-size: 13px;
+}
+
+.time-hint p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.booking-page h1 {
+    margin-bottom: 8px;
+}
+
+.booking-intro {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =====================================
+   9. MAP
+===================================== */
+
+.map-panel {
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 8px 25px #19391b08;
+}
+
+#bookingMap {
+    width: 100%;
+    height: 350px;
+    min-height: 350px;
+    display: block;
+    margin: 12px 0;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#detailMap {
+    width: 100%;
+    height: 280px;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+.leaflet-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* =====================================
+   10. BOOKING CONFIRMATION
+===================================== */
+
+.confirmation {
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 35px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+}
+
+.check {
+    width: 54px;
+    height: 54px;
+    margin: auto;
+    padding-top: 7px;
+    border-radius: 50%;
+    background: #e5f4d9;
+    color: var(--green);
+    font-size: 30px;
+}
+
+.order-id {
+    padding: 18px;
+    color: var(--green);
+    font: 800 28px Manrope;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f7f9f5;
+    text-align: left;
+}
+
+.detail-grid small,
+.detail-grid b {
+    display: block;
+}
+
+.detail-grid small {
+    margin-bottom: 5px;
+    color: var(--muted);
+}
+
+/* =====================================
+   11. TABLES AND STATUS
+===================================== */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #f5f8f2;
+    color: #58685a;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: #edf0e9;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status.accepted,
+.status.completed {
+    background: #e4f5df;
+    color: #28633b;
+}
+
+.status.pending {
+    background: #fff3d9;
+    color: #8a6414;
+}
+
+.status.rejected,
+.status.cancelled {
+    background: #ffe9e5;
+    color: #a4382c;
+}
+
+/* =====================================
+   12. BOOKING CARDS AND DASHBOARDS
+===================================== */
+
+.booking-list {
+    display: grid;
+    gap: 14px;
+}
+
+.booking-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: white;
+}
+
+.booking-card-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.booking-card h3 {
+    margin: 10px 0;
+}
+
+.booking-card p {
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.action-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-stack form {
+    margin: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0 28px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: white;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+.stat-card strong {
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.timeline {
+    margin: 12px 0 24px;
+    padding-left: 8px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 13px;
+    position: relative;
+    padding: 0 0 20px;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+    background: #23965240;
+}
+
+.timeline-dot {
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    margin-top: 3px;
+    border: 3px solid #d9f5e5;
+    border-radius: 50%;
+    background: #16834b;
+}
+
+.timeline-item p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+.cancel-form {
+    display: inline-block;
+    margin: 0 10px 12px 0;
+}
+
+.empty-state {
+    padding: 24px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    color: var(--muted);
+}
+
+/* =====================================
+   13. BOTTOM BANNER AND FOOTER
+===================================== */
+
+.vc-bottom-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 27px;
+    border: 1px solid #dfeadd;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #f1f8eb, white);
+}
+
+.vc-bottom-banner h2 {
+    margin: 7px 0;
+    font-size: 21px;
+}
+
+.vc-bottom-banner p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.site-footer,
+footer {
+    padding: 25px 15px;
+    border-top: 1px solid var(--line);
+    color: #728073;
+    text-align: center;
+    font-size: 12px;
+}
+
+.site-footer span {
+    color: var(--green);
+}
+
+/* =====================================
+   14. MESSAGES
+===================================== */
+
+.message {
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    background: #e7f5df;
+}
+
+.message.warning {
+    background: #fff2d6;
+}
+
+.subhead {
+    margin-top: 35px;
+}
+
+.page-title p {
+    color: var(--muted);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* =====================================
+   15. ANIMATIONS
+===================================== */
+
+@keyframes navEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroTextEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.vc-service-card {
+    animation: cardEnter .65s ease both;
+}
+
+.vc-service-card:nth-child(1) { animation-delay: .05s; }
+.vc-service-card:nth-child(2) { animation-delay: .10s; }
+.vc-service-card:nth-child(3) { animation-delay: .15s; }
+.vc-service-card:nth-child(4) { animation-delay: .20s; }
+.vc-service-card:nth-child(5) { animation-delay: .25s; }
+.vc-service-card:nth-child(6) { animation-delay: .30s; }
+.vc-service-card:nth-child(7) { animation-delay: .35s; }
+.vc-service-card:nth-child(8) { animation-delay: .40s; }
+.vc-service-card:nth-child(9) { animation-delay: .45s; }
+.vc-service-card:nth-child(10) { animation-delay: .50s; }
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   16. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1050px) {
+
+    .vc-service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .vc-how-section {
+        grid-template-columns: 1fr;
+    }
+
+    .navlinks {
+        gap: 12px;
+    }
+
+    .vc-hero {
+        min-height: 450px;
+    }
+}
+
+/* =====================================
+   17. MOBILE NAVBAR
+===================================== */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    /* Logo row */
+
+    .nav {
+        min-height: auto;
+        padding: 11px 14px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .brand-logo {
+        width: 39px;
+        height: 39px;
+    }
+
+    .brand-mark {
+        width: 39px;
+        height: 39px;
+        font-size: 25px;
+    }
+
+    .brand strong {
+        font-size: 17px;
+    }
+
+    .brand small {
+        margin-top: 3px;
+        font-size: 9px;
+        text-align: left;
+    }
+
+    /* Navigation text row */
+
+    .navlinks {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 7px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        padding: 3px 0 7px;
+        white-space: nowrap;
+
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .navlinks::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navlinks a,
+    .nav-text-button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+
+        flex: 0 0 auto;
+
+        padding: 9px 11px;
+        border-radius: 22px;
+
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* IMPORTANT: Do not hide navigation text */
+
+    .navlinks a span {
+        display: inline !important;
+    }
+
+    .navlinks .nav-home {
+        padding: 9px 12px;
+    }
+
+    .navlinks .login-link,
+    .navlinks .register-link {
+        padding: 9px 12px;
+    }
+
+    .navlinks form {
+        display: inline-flex;
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .nav-text-button {
+        border: 1px solid #dce8da;
+        background: #f5f8f2;
+        color: var(--green);
+        cursor: pointer;
+    }
+
+    /* Hero on mobile */
+
+    .vc-hero {
+        width: 100vw;
+        min-height: 450px;
+
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+
+        padding: 38px 22px;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(255,255,255,.94),
+                rgba(255,255,255,.78),
+                rgba(255,255,255,.30)
+            ),
+            url("/static/images/village-hero.png");
+
+        background-size: cover;
+        background-position: 65% center;
+    }
+
+    .vc-hero-content {
+        width: 100%;
+        max-width: 520px;
+        margin: 0;
+    }
+
+    .vc-hero-content h1 {
+        font-size: 43px;
+        letter-spacing: -1.8px;
+    }
+
+    .vc-hero-content > p {
+        font-size: 15px;
+    }
+
+    .vc-benefits {
+        gap: 10px;
+    }
+
+    .vc-services-section {
+        padding-top: 28px;
+    }
+
+    .vc-section-heading {
+        align-items: flex-start;
+    }
+
+    .vc-service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .vc-service-photo {
+        height: 95px;
+    }
+
+    .vc-service-info {
+        padding: 10px;
+    }
+
+    .vc-service-info h3 {
+        font-size: 12px;
+    }
+
+    .vc-service-info p {
+        font-size: 9px;
+    }
+
+    .vc-how-section {
+        padding: 24px 19px;
+    }
+
+    .vc-how-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .vc-bottom-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .full {
+        grid-column: auto;
+    }
+
+    .booking-card {
+        display: block;
+    }
+
+    .booking-card .action-stack {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================
+   18. SMALL MOBILE
+===================================== */
+
+@media (max-width: 390px) {
+
+    .brand strong {
+        font-size: 16px;
+    }
+
+    .brand-logo,
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navlinks {
+        gap: 5px;
+    }
+
+    .navlinks a,
+    .nav-text-button {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    .vc-hero {
+        min-height: 420px;
+        padding: 30px 18px;
+    }
+
+    .vc-hero-content h1 {
+        font-size: 39px;
+    }
+
+    .vc-service-grid,
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .confirmation {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================
+   19. ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.time-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.time-field small {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.time-select {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-select select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .time-row {
+        grid-template-columns: 1fr;
+    }
+}

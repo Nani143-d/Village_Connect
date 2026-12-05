@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+
+{% block title %}
+Booking Tracking | Village Connect
+{% endblock %}
+
+{% block content %}
+
+<div class="confirmation">  <div class="check">✓</div>  
+
+<span class="eyebrow">BOOKING TRACKING</span>  
+
+<h1>Your service request</h1>  
+
+<p>Use this order ID to track your booking status.</p>  
+
+<div class="order-id">  
+    {{ booking.order_id }}  
+</div>  
+
+<!-- BOOKING DETAILS -->  
+<div class="detail-grid">  
+
+    <div>  
+        <small>Service</small>  
+        <b>{{ booking.get_service_type_display }}</b>  
+    </div>  
+
+    <div>  
+        <small>Work</small>  
+        <b>{{ booking.get_work_type_display }}</b>  
+    </div>  
+
+    <div>  
+        <small>Village</small>  
+        <b>{{ booking.village }}</b>  
+    </div>  
+
+    <div>  
+        <small>Date</small>  
+        <b>{{ booking.booking_date }}</b>  
+    </div>
+
+<div class="time-row">  
+    <div class="time-field">  
+        <small>Start Time</small>  
+        <div class="time-select">  
+            <select id="start_hour"></select>  
+            <span>:</span>  
+            <select id="start_minute"></select>  
+            <select id="start_period">  
+                <option value="AM">AM</option>  
+                <option value="PM">PM</option>  
+            </select>  
+        </div>  
+        <input type="hidden" name="start_time" id="start_time">  
+    </div>  <div class="time-field">  
+    <small>End Time</small>  
+    <div class="time-select">  
+        <select id="end_hour"></select>  
+        <span>:</span>  
+        <select id="end_minute"></select>  
+        <select id="end_period">  
+            <option value="AM">AM</option>  
+            <option value="PM" selected>PM</option>  
+        </select>  
+    </div>  
+    <input type="hidden" name="end_time" id="end_time">  
+</div>
+
+</div>  <div>  
+        <small>Quantity</small>  
+        <b>{{ booking.quantity }}</b>  
+    </div>  
+
+    <div>  
+        <small>Provider</small>  
+        <b>  
+            {% if booking.provider %}  
+                {{ booking.provider.user.username }}  
+            {% else %}  
+                Waiting for assignment  
+            {% endif %}  
+        </b>  
+    </div>  
+
+    <div>  
+        <small>Current status</small>  
+        <b>  
+            <span class="status {{ booking.status }}">  
+                {{ booking.get_status_display }}  
+            </span>  
+        </b>  
+    </div>  
+
+</div>  
+
+<!-- BOOKING PROGRESS -->  
+<h2 class="subhead">Booking progress</h2>  
+
+<div class="timeline">  
+
+    {% for log in status_logs %}  
+
+        <div class="timeline-item">  
+
+            <span class="timeline-dot"></span>  
+
+            <div>  
+                <b>{{ log.status|title }}</b>  
+
+                <p>  
+                    {{ log.note }}  
+                    ·  
+                    {{ log.created_at|date:"d M Y, h:i A" }}  
+                </p>  
+            </div>  
+
+        </div>  
+
+    {% empty %}  
+
+        <p>Booking received. Status updates will appear here.</p>  
+
+    {% endfor %}  
+
+</div>  
+
+<!-- GOOGLE MAP -->  
+<div class="tracking-map-section">  
+
+    <h2 class="subhead">📍 Live Location Tracking</h2>  
+
+    <p>  
+        View the customer's selected booking location  
+        and provider location.  
+    </p>  
+
+    <div  
+        id="detailMap"  
+        data-lat="{{ booking.latitude|default_if_none:'' }}"  
+        data-lng="{{ booking.longitude|default_if_none:'' }}"  
+        {% if booking.provider %}  
+            data-provider-lat="{{ booking.provider.latitude|default_if_none:'' }}"  
+            data-provider-lng="{{ booking.provider.longitude|default_if_none:'' }}"  
+        {% endif %}  
+    ></div>  
+
+    <!-- <div class="map-legend">  
+        <span>🔴 Customer location</span>  
+        <span>🔵 Provider location</span>  
+    </div>  
+
+    <a  
+        class="btn ghost"  
+        href="https://www.google.com/maps/search/?api=1&query={{ booking.latitude }},{{ booking.longitude }}"  
+        target="_blank"  
+        rel="noopener noreferrer"  
+    >  
+        Open customer location in Google Maps ↗  
+    </a>  
+
+</div> -->  
+
+<!-- CANCEL BOOKING -->  
+{% if booking.customer == request.user and booking.status == 'pending' %}  
+
+    <form  
+        method="post"  
+        action="{% url 'cancel_booking' booking.order_id %}"  
+        class="cancel-form"  
+    >  
+
+        {% csrf_token %}  
+
+        <button  
+            class="btn danger"  
+            onclick="return confirm('Cancel this booking?')"  
+        >  
+            Cancel booking  
+        </button>  
+
+    </form>  
+
+{% endif %}  
+
+<a class="btn primary" href="{% url 'dashboard' %}">  
+    Go to My Bookings  
+</a>
+
+</div>  {% endblock %}
+
+{% block scripts %}
+
+<script>  
+function setupTime(prefix) {  
+    const hour = document.getElementById(prefix + "_hour");  
+    const minute = document.getElementById(prefix + "_minute");  
+    const period = document.getElementById(prefix + "_period");  
+    const hidden = document.getElementById(prefix + "_time");  
+  
+    for (let i = 1; i <= 12; i++) {  
+        hour.add(new Option(String(i).padStart(2, "0"), i));  
+    }  
+  
+    for (let i = 0; i < 60; i++) {  
+        minute.add(new Option(String(i).padStart(2, "0"), i));  
+    }  
+  
+    hour.value = prefix === "start" ? "9" : "6";  
+    minute.value = "0";  
+  
+    function updateTime() {  
+        let h = parseInt(hour.value);  
+        const m = minute.value;  
+  
+        if (period.value === "PM" && h !== 12) {  
+            h += 12;  
+        }  
+  
+        if (period.value === "AM" && h === 12) {  
+            h = 0;  
+        }  
+  
+        hidden.value =  
+            String(h).padStart(2, "0") + ":" + m;  
+    }  
+  
+    hour.addEventListener("change", updateTime);  
+    minute.addEventListener("change", updateTime);  
+    period.addEventListener("change", updateTime);  
+  
+    updateTime();  
+}  
+  
+setupTime("start");  
+setupTime("end");  
+  
+function initDetailMap() {  
+  
+    const mapElement = document.getElementById("detailMap");  
+  
+    const customerLat = parseFloat(mapElement.dataset.lat);  
+    const customerLng = parseFloat(mapElement.dataset.lng);  
+  
+    if (  
+        !Number.isFinite(customerLat) ||  
+        !Number.isFinite(customerLng)  
+    ) {  
+  
+        mapElement.innerHTML =  
+            "Customer booking location is unavailable.";  
+  
+        return;  
+    }  
+  
+    const customerLocation = {  
+        lat: customerLat,  
+        lng: customerLng  
+    };  
+  
+    // CREATE MAP  
+    const map = new google.maps.Map(mapElement, {  
+  
+        center: customerLocation,  
+  
+        zoom: 16,  
+  
+        mapTypeControl: true,  
+  
+        streetViewControl: true,  
+  
+        fullscreenControl: true  
+  
+    });  
+  
+    // CUSTOMER MARKER  
+    new google.maps.Marker({  
+  
+        position: customerLocation,  
+  
+        map: map,  
+  
+        title: "Customer selected location",  
+  
+        label: "C"  
+  
+    });  
+  
+    // PROVIDER LOCATION  
+    const providerLat = parseFloat(  
+        mapElement.dataset.providerLat  
+    );  
+  
+    const providerLng = parseFloat(  
+        mapElement.dataset.providerLng  
+    );  
+  
+    if (  
+        Number.isFinite(providerLat) &&  
+        Number.isFinite(providerLng)  
+    ) {  
+  
+        const providerLocation = {  
+            lat: providerLat,  
+            lng: providerLng  
+        };  
+  
+        // PROVIDER MARKER  
+        new google.maps.Marker({  
+  
+            position: providerLocation,  
+  
+            map: map,  
+  
+            title: "Provider location",  
+  
+            label: "P"  
+  
+        });  
+  
+        // ROUTE BETWEEN PROVIDER AND CUSTOMER  
+        const directionsService =  
+            new google.maps.DirectionsService();  
+  
+        const directionsRenderer =  
+            new google.maps.DirectionsRenderer({  
+  
+                map: map,  
+  
+                suppressMarkers: true,  
+  
+                polylineOptions: {  
+                    strokeColor: "#2563eb",  
+                    strokeWeight: 5  
+                }  
+  
+            });  
+  
+        directionsService.route({  
+  
+            origin: providerLocation,  
+  
+            destination: customerLocation,  
+  
+            travelMode: google.maps.TravelMode.DRIVING  
+  
+        }, function(result, status) {  
+  
+            if (status === "OK") {  
+  
+                directionsRenderer.setDirections(result);  
+  
+                const bounds = new google.maps.LatLngBounds();  
+  
+                bounds.extend(customerLocation);  
+  
+                bounds.extend(providerLocation);  
+  
+                map.fitBounds(bounds);  
+  
+            } else {  
+  
+                console.log("Route unavailable:", status);  
+  
+            }  
+  
+        });  
+  
+    }  
+  
+    setTimeout(function() {  
+  
+        google.maps.event.trigger(map, "resize");  
+  
+        map.setCenter(customerLocation);  
+  
+    }, 300);  
+  
+}  
+  
+window.initDetailMap = initDetailMap;  
+  
+</script>  <script  
+    src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key|urlencode }}&callback=initDetailMap"  
+    async  
+    defer>  
+</script>  {% endblock %} fix and give full code

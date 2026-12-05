@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-title"><span class="eyebrow">PROVIDER DASHBOARD</span><h1>Welcome, {{ request.user.username }}</h1><p>Manage your {{ profile.get_service_type_display }} requests and update customers as work progresses.</p></div>
+<div class="stats-grid">
+  <div class="stat-card"><small>Pending</small><strong>{{ stats.pending_count }}</strong></div>
+  <div class="stat-card"><small>Accepted</small><strong>{{ stats.accepted_count }}</strong></div>
+  <div class="stat-card"><small>In progress</small><strong>{{ stats.active_count }}</strong></div>
+  <div class="stat-card"><small>Completed</small><strong>{{ stats.completed_count }}</strong></div>
+</div>
+<div class="actions"><a class="btn ghost" href="{% url 'dashboard' %}">Customer dashboard</a><a class="btn ghost" href="{% url 'provider_register' %}">Edit provider profile</a></div>
+<h2 class="subhead">Assigned service requests</h2>
+<div class="booking-list">
+{% for b in bookings %}
+<article class="booking-card">
+  <div class="booking-card-main">
+    <span class="status {{ b.status }}">{{ b.get_status_display }}</span>
+    <h3><a href="{% url 'booking_detail' b.order_id %}">{{ b.order_id }}</a> · {{ b.get_work_type_display }}</h3>
+    <p><b>Customer:</b> {{ b.customer.username }} · <b>Service:</b> {{ b.get_service_type_display }}</p>
+    <p><b>Location:</b> {{ b.village }} · <b>Date:</b> {{ b.booking_date }} · <b>Time:</b> {{ b.start_time }}–{{ b.end_time }}</p>
+    <p><b>Phone:</b> <a href="tel:{{ b.phone }}">{{ b.phone }}</a> · <b>Quantity:</b> {{ b.quantity }}</p>
+    {% if b.details %}<p>{{ b.details }}</p>{% endif %}
+  </div>
+  <div class="action-stack">
+    {% if b.status == 'pending' %}
+      <form method="post" action="{% url 'update_booking' b.id 'accept' %}">{% csrf_token %}<button class="btn primary">Accept request</button></form>
+      <form method="post" action="{% url 'update_booking' b.id 'reject' %}">{% csrf_token %}<button class="btn danger">Reject</button></form>
+    {% elif b.status == 'accepted' %}
+      <form method="post" action="{% url 'update_booking' b.id 'start' %}">{% csrf_token %}<button class="btn primary">Start work</button></form>
+    {% elif b.status == 'in_progress' %}
+      <form method="post" action="{% url 'update_booking' b.id 'complete' %}">{% csrf_token %}<button class="btn primary">Mark completed</button></form>
+    {% endif %}
+  </div>
+</article>
+{% empty %}<p class="empty-state">No service requests assigned yet. New requests will appear here.</p>{% endfor %}
+</div>
+{% endblock %}
