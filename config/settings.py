@@ -5,17 +5,20 @@ import dj_database_url
 from dotenv import load_dotenv
 
 
+# --------------------------------------------------
+# BASE DIRECTORY AND ENVIRONMENT
+# --------------------------------------------------
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load local .env file
 load_dotenv(BASE_DIR / ".env")
+
+IS_RENDER = os.getenv("RENDER", "").lower() == "true"
 
 
 # --------------------------------------------------
 # SECURITY
 # --------------------------------------------------
-
-IS_RENDER = os.getenv("RENDER", "").lower() == "true"
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
@@ -28,7 +31,6 @@ DEBUG = os.getenv(
     "DEBUG",
     "False" if IS_RENDER else "True"
 ).lower() == "true"
-
 
 ALLOWED_HOSTS = [
     "127.0.0.1",
@@ -102,7 +104,12 @@ TEMPLATES = [
 ]
 
 
+# --------------------------------------------------
+# WSGI AND ASGI
+# --------------------------------------------------
+
 WSGI_APPLICATION = "config.wsgi.application"
+
 ASGI_APPLICATION = "config.asgi.application"
 
 
@@ -148,6 +155,7 @@ LANGUAGE_CODE = "en-in"
 TIME_ZONE = "Asia/Kolkata"
 
 USE_I18N = True
+
 USE_TZ = True
 
 
@@ -267,3 +275,33 @@ if IS_RENDER:
         CSRF_TRUSTED_ORIGINS = [
             f"https://{RENDER_EXTERNAL_HOSTNAME}"
         ]
+
+
+# --------------------------------------------------
+# ERROR LOGGING
+# --------------------------------------------------
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+
+    "loggers": {
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
+
+        "django": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": True,
+        },
+    },
+}
